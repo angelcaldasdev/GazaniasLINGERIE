@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gazanias Lingerie | Lencería en Perú</title>
+  <meta name="description" content="Gazanias Lingerie: lencería desde S/ 25, envíos nacionales y contraentrega. Pide por WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- ENCABEZADO -->
+  <header class="encabezado">
+    <div class="contenedor encabezado__interior">
+      <a href="#inicio" class="logo">Gazanias <span>Lingerie</span></a>
+      <nav class="menu" aria-label="Principal">
+        <a href="#prendas">Prendas</a>
+        <a href="#clientas">Clientas felices</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <button class="boton-carrito" id="abrirCarrito" aria-label="Abrir carrito">
+        Carrito <span class="contador" id="contadorCarrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- PORTADA -->
+    <section class="portada">
+      <div class="contenedor portada__interior">
+        <p class="portada__sub">Lima, Perú · Desde 2023</p>
+        <h1>Donde la seducción florece</h1>
+        <p class="portada__texto">Seduce, conquista, ama. Lencería desde S/ 25 con envíos nacionales y contraentrega.</p>
+        <div class="portada__botones">
+          <a class="boton" href="#prendas">Ver prendas</a>
+          <a class="boton boton--claro" id="enlaceCatalogo" href="#" target="_blank" rel="noopener noreferrer">Solicita el catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRENDAS -->
+    <section class="seccion" id="prendas">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Nuestras prendas</h2>
+        <p class="subtitulo-seccion">Elige tu favorita, agrégala al carrito y envía tu pedido por WhatsApp.</p>
+        <!-- Las tarjetas se generan desde funciones.js (listaProductos) -->
+        <div class="rejilla" id="rejillaProductos"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTAS FELICES -->
+    <section class="seccion seccion--vino" id="clientas">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Clientas felices</h2>
+        <p class="subtitulo-seccion">Ellas ya lucen su Gazanias. Tú puedes ser la siguiente.</p>
+        <!-- Las fotos se generan desde funciones.js (listaClientas) -->
+        <div class="rejilla rejilla--clientas" id="rejillaClientas"></div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Contáctanos</h2>
+        <div class="enlaces" id="rejillaEnlaces"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="pie">
+    <div class="contenedor pie__interior">
+      <p>© <span id="anioActual"></span> Gazanias Lingerie. Todos los derechos reservados.</p>
+      <p>Hecho por <strong>ArcoDev</strong></p>
+    </div>
+  </footer>
+
+  <!-- CARRITO LATERAL -->
+  <div class="velo" id="velo"></div>
+  <aside class="carrito" id="carrito" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="carrito__cabecera">
+      <h2>Tu carrito</h2>
+      <button class="carrito__cerrar" id="cerrarCarrito" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <div class="carrito__lista" id="listaCarrito"></div>
+    <div class="carrito__pie">
+      <p class="carrito__total">Total: <strong id="totalCarrito">S/ 0</strong></p>
+      <button class="boton boton--ancho" id="pedirWhatsApp">Pedir por WhatsApp</button>
+      <button class="carrito__vaciar" id="vaciarCarrito">Vaciar carrito</button>
+    </div>
+  </aside>
+
+  <script src="funciones.js"></script>
+</body>
+</html>
