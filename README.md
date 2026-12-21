@@ -53,8 +53,8 @@ GazaniasLINGERIE/
     ├── clientes/            # Clientes_feliz.png, entrega_pedidos_1.png ... entrega_pedidos_4.png
     ├── entregas_olva_1.png  # envíos por Olva Courier (también _2)
     ├── entregas_shalom.png  # envíos por Shalom
-    ├── logo-olva.png        # logo de Olva Courier (pie de página)
-    ├── logo-shalom.png      # logo de Shalom (pie de página)
+    ├── logo-olva.png        # logo de Olva Courier (pie de página; también .svg, .webp o .jpg)
+    ├── logo-shalom.png      # logo de Shalom (pie de página; también .svg, .webp o .jpg)
     └── productos/
         ├── talla_s/
         ├── talla_m/
