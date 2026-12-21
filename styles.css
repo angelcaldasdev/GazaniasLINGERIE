@@ -1,32 +1,32 @@
-/* ========== Variables de diseño ========== */
+/* ========== Variables ========== */
 :root {
-  --vino: #7a0f1f;
-  --vino-oscuro: #3d0710;
-  --crema: #fbf5ef;
-  --rosa: #ead0d0;
-  --oro: #d9a441;
-  --texto: #2a1a1d;
-  --suave: #7b6468;
-  --blanco: #ffffff;
-  --ancho-maximo: 1120px;
-  --altura-encabezado: 72px;
+  --vino: #7a0f1f; --vino-oscuro: #3d0710; --negro-vino: #1f0409;
+  --crema: #fbf5ef; --rosa: #ead0d0; --rosa-fuerte: #e8788f;
+  --oro: #d9a441; --texto: #2a1a1d; --suave: #7b6468; --blanco: #fff;
+  --ancho-maximo: 1120px; --altura-encabezado: 72px;
 }
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: var(--altura-encabezado); }
-body { font-family: "Jost", sans-serif; color: var(--texto); background: var(--crema); line-height: 1.6; }
+body { font-family: "Jost", sans-serif; color: var(--texto); background: var(--crema); line-height: 1.6; overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--oro); outline-offset: 3px; }
-.contenedor { width: min(100% - 2rem, var(--ancho-maximo)); margin-inline: auto; }
+.contenedor { width: min(100% - 2rem, var(--ancho-maximo)); margin-inline: auto; position: relative; z-index: 1; }
+.cursiva { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--oro); font-size: 1.15em; }
+.etiqueta { font-family: "Great Vibes", cursive; color: var(--rosa-fuerte); font-size: 1.8rem; line-height: 1; }
+
+/* ========== Pétalos flotando ========== */
+.petalos { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+.petalos span { position: absolute; top: -40px; color: var(--rosa-fuerte); opacity: .55; animation: caer linear infinite; }
+@keyframes caer { to { transform: translateY(110vh) rotate(360deg); } }
 
 /* ========== Encabezado ========== */
-.encabezado { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--altura-encabezado); background: rgba(61, 7, 16, .94); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(217, 164, 65, .35); }
+.encabezado { position: fixed; inset: 0 0 auto 0; z-index: 10; height: var(--altura-encabezado); background: rgba(31, 4, 9, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(217, 164, 65, .35); }
 .encabezado__interior { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .logo { display: flex; align-items: center; gap: .7rem; font: 700 1.6rem "Cormorant Garamond", serif; color: var(--blanco); }
 .logo img { width: 46px; height: 46px; border-radius: 10px; border: 1px solid rgba(217, 164, 65, .6); object-fit: cover; }
 .logo em { color: var(--oro); }
-.menu { display: flex; gap: 2rem; }
+.menu { display: flex; gap: 1.8rem; }
 .menu a { color: rgba(255, 255, 255, .8); font-weight: 500; transition: color .2s; }
 .menu a:hover { color: var(--oro); }
 .boton-carrito { background: transparent; color: var(--blanco); border: 1px solid var(--oro); border-radius: 999px; padding: .45rem 1.1rem; transition: background .25s; }
@@ -34,14 +34,17 @@ button { font: inherit; cursor: pointer; }
 .contador { display: inline-grid; place-items: center; min-width: 22px; height: 22px; margin-left: .3rem; border-radius: 50%; background: var(--oro); color: var(--vino-oscuro); font-size: .8rem; font-weight: 600; }
 
 /* ========== Portada ========== */
-.portada { margin-top: var(--altura-encabezado); background: radial-gradient(circle at 80% 20%, #a3182c, transparent 45%), linear-gradient(135deg, var(--vino-oscuro), var(--vino)); color: var(--blanco); }
-.portada__interior { min-height: 560px; display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 3rem; padding: 4rem 0; }
-.portada__logo { justify-self: center; }
-.portada__logo img { display: block; width: min(100%, 340px); height: auto; border-radius: 14px; border: 1px solid rgba(217, 164, 65, .7); box-shadow: 14px 14px 0 rgba(217, 164, 65, .22), 0 26px 50px rgba(0, 0, 0, .5); }
-.portada__sub { color: var(--oro); font-weight: 500; letter-spacing: .04em; margin-bottom: .8rem; }
-.portada h1 { font: 700 4.2rem/1.05 "Cormorant Garamond", serif; margin-bottom: 1.2rem; }
+.portada { margin-top: var(--altura-encabezado); color: var(--blanco); overflow: hidden;
+  background: radial-gradient(circle at 85% 15%, rgba(232, 120, 143, .45), transparent 45%), radial-gradient(circle at 10% 90%, rgba(217, 164, 65, .18), transparent 40%), linear-gradient(135deg, var(--negro-vino), var(--vino)); }
+.portada__interior { min-height: 620px; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 3rem; padding: 4rem 0; }
+.portada__sub { color: var(--oro); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; font-size: .85rem; margin-bottom: .8rem; }
+.portada h1 { font: 700 4.4rem/1.05 "Cormorant Garamond", serif; margin-bottom: 1.2rem; }
 .portada__texto { max-width: 46ch; color: rgba(255, 255, 255, .85); font-size: 1.1rem; margin-bottom: 2rem; }
 .portada__botones { display: flex; gap: 1rem; flex-wrap: wrap; }
+.portada__fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; align-items: end; }
+.arco { aspect-ratio: 3 / 5; border-radius: 999px 999px 14px 14px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .7); background: linear-gradient(160deg, #a3182c, var(--vino-oscuro)); box-shadow: 0 26px 50px rgba(0, 0, 0, .5); }
+.arco:nth-child(2) { transform: translateY(-28px); }
+.arco img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 .boton { display: inline-block; border: 0; padding: .85rem 2rem; border-radius: 999px; background: var(--oro); color: var(--vino-oscuro); font-weight: 600; text-align: center; transition: transform .25s, background .25s; }
 .boton:hover { transform: translateY(-3px); background: #e6b858; }
@@ -58,47 +61,61 @@ button { font: inherit; cursor: pointer; }
 
 /* ========== Secciones ========== */
 .seccion { padding: 5rem 0; }
-.seccion--vino { background: var(--vino-oscuro); color: var(--blanco); }
+.seccion--vino { background: linear-gradient(160deg, var(--negro-vino), var(--vino-oscuro)); color: var(--blanco); }
 .titulo-seccion { font: 700 3rem/1.1 "Cormorant Garamond", serif; color: var(--vino); }
 .seccion--vino .titulo-seccion { color: var(--blanco); }
-.subtitulo-seccion { color: var(--suave); margin: .6rem 0 2.2rem; max-width: 56ch; }
+.subtitulo-seccion { color: var(--suave); margin: .6rem 0 2rem; max-width: 56ch; }
 .seccion--vino .subtitulo-seccion { color: rgba(255, 255, 255, .7); }
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.6rem; }
+.rejilla--clientas, .rejilla--guias { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 
-.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; }
-.rejilla--clientas { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+/* ========== Filtros de talla ========== */
+.filtros { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
+.filtro { padding: .5rem 1.3rem; border-radius: 999px; border: 1px solid var(--vino); background: transparent; color: var(--vino); font-weight: 500; transition: .25s; }
+.filtro:hover, .filtro.activo { background: var(--vino); color: var(--blanco); box-shadow: 0 6px 18px rgba(122, 15, 31, .3); }
 
-/* ========== Fotos (con respaldo si falta la imagen) ========== */
-.foto { position: relative; aspect-ratio: 3 / 4; background: linear-gradient(160deg, var(--rosa), #c98a96); display: grid; place-items: center; text-align: center; padding: 1rem; color: var(--vino-oscuro); font-weight: 500; overflow: hidden; }
-.foto::after { content: attr(data-texto); position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; z-index: 0; }
-.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform .5s; }
+/* ========== Fotos ========== */
+.foto { position: relative; aspect-ratio: 3 / 4; width: 100%; border: 0; padding: 0; display: block; background: linear-gradient(160deg, var(--vino-oscuro), var(--vino)); overflow: hidden; cursor: zoom-in; }
+.foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform .5s; }
 
 /* ========== Productos ========== */
-.producto { background: var(--blanco); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(61, 7, 16, .08); display: flex; flex-direction: column; }
-.producto:hover .foto img { transform: scale(1.05); }
+.producto { background: var(--blanco); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 22px rgba(61, 7, 16, .1); display: flex; flex-direction: column; transition: transform .3s, box-shadow .3s; position: relative; }
+.producto:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(122, 15, 31, .25); }
+.producto:hover .foto img { transform: scale(1.04); }
+.insignia { position: absolute; top: .8rem; left: .8rem; z-index: 2; background: var(--oro); color: var(--vino-oscuro); font-weight: 600; font-size: .8rem; padding: .15rem .8rem; border-radius: 999px; }
 .producto__info { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
-.producto__nombre { font: 700 1.3rem "Cormorant Garamond", serif; }
-.producto__talla { color: var(--suave); font-size: .9rem; }
-.producto__precio { font-weight: 600; color: var(--vino); font-size: 1.15rem; margin: .2rem 0 .8rem; }
+.producto__nombre { font: 700 1.4rem "Cormorant Garamond", serif; color: var(--vino-oscuro); }
+.producto__precio { font-weight: 600; color: var(--vino); font-size: 1.2rem; margin-bottom: .6rem; }
+.producto__precio small { color: var(--suave); font-weight: 400; font-size: .9rem; }
 .producto .boton { margin-top: auto; padding: .65rem 1rem; background: var(--vino); color: var(--blanco); }
 .producto .boton:hover { background: var(--vino-oscuro); }
+.guia { border-radius: 14px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .5); }
+.guia figcaption { padding: .7rem 1rem; background: rgba(0, 0, 0, .35); font-weight: 500; }
+.clienta { border-radius: 14px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .4); }
+.clienta .foto { aspect-ratio: 3 / 4; }
+.clienta .foto img { object-fit: cover; }
 
-.clienta { border-radius: 10px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .4); }
-
-/* ========== Enlaces de contacto ========== */
+/* ========== Contacto ========== */
 .enlaces { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
-.enlace { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.6rem; background: var(--blanco); border-radius: 10px; border-top: 3px solid var(--oro); box-shadow: 0 4px 16px rgba(61, 7, 16, .08); transition: transform .25s, box-shadow .25s; }
-.enlace:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(61, 7, 16, .16); }
+.enlace { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem 1.6rem; background: var(--blanco); color: var(--texto); border-radius: 14px; border-top: 3px solid var(--oro); transition: transform .25s, box-shadow .25s; }
+.enlace:hover { transform: translateY(-5px); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
 .enlace__icono { flex: none; width: 52px; height: 52px; }
 .enlace__icono svg { width: 100%; height: 100%; display: block; }
 .enlace h3 { font: 700 1.5rem "Cormorant Garamond", serif; color: var(--vino); }
 .enlace p { color: var(--suave); }
 
 /* ========== Pie ========== */
-.pie { background: var(--vino-oscuro); border-top: 1px solid rgba(217, 164, 65, .4); padding: 1.6rem 0; color: rgba(255, 255, 255, .75); font-size: .9rem; }
+.pie { background: var(--negro-vino); border-top: 1px solid rgba(217, 164, 65, .4); padding: 1.6rem 0; color: rgba(255, 255, 255, .75); font-size: .9rem; }
 .pie__interior { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .pie strong { color: var(--oro); }
 
-/* ========== Carrito lateral ========== */
+/* ========== Visor de fotos ========== */
+.visor { position: fixed; inset: 0; z-index: 40; background: rgba(15, 2, 5, .93); display: grid; place-items: center; padding: 1rem; opacity: 0; visibility: hidden; transition: .3s; }
+.visor.visible { opacity: 1; visibility: visible; }
+.visor img { max-width: 100%; max-height: 92vh; border-radius: 10px; }
+.visor__cerrar { position: absolute; top: .8rem; right: 1.2rem; background: none; border: 0; color: var(--blanco); font-size: 2.6rem; line-height: 1; }
+
+/* ========== Carrito ========== */
 .velo { position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .55); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
 .velo.visible { opacity: 1; visibility: visible; }
 .carrito { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; width: min(100%, 400px); background: var(--crema); display: flex; flex-direction: column; transform: translateX(100%); transition: transform .35s; }
@@ -111,24 +128,26 @@ button { font: inherit; cursor: pointer; }
 .item { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; padding: .9rem 0; border-bottom: 1px solid var(--rosa); }
 .item__nombre { font-weight: 600; }
 .item__detalle { color: var(--suave); font-size: .9rem; }
-.item__cantidad { display: flex; align-items: center; gap: .5rem; grid-column: 1; }
+.item__cantidad { display: flex; align-items: center; gap: .5rem; }
 .item__cantidad button { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--vino); background: transparent; color: var(--vino); }
 .item__precio { font-weight: 600; color: var(--vino); text-align: right; }
 .carrito__pie { padding: 1.2rem 1.4rem; border-top: 1px solid var(--rosa); display: grid; gap: .8rem; }
-.carrito__total { font-size: 1.2rem; display: flex; justify-content: space-between; }
+.carrito__total { font-size: 1.2rem; display: flex; justify-content: space-between; gap: .5rem; }
 .carrito__vaciar { background: none; border: 0; color: var(--suave); text-decoration: underline; }
 
 /* ========== Móvil ========== */
 @media (max-width: 760px) {
   .menu { display: none; }
-  .portada__interior { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
-  .portada__logo img { width: min(100%, 240px); }
-  .portada h1 { font-size: 2.9rem; }
+  .portada__interior { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 0; min-height: 0; }
+  .portada h1 { font-size: 3rem; }
   .logo { font-size: 1.3rem; }
   .titulo-seccion { font-size: 2.3rem; }
+  .rejilla { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .producto__nombre { font-size: 1.1rem; }
   .pie__interior { justify-content: center; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+  .petalos { display: none; }
 }

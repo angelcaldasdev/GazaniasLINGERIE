@@ -12,45 +12,42 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Great+Vibes&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- ENCABEZADO -->
+  <div class="petalos" id="petalos" aria-hidden="true"></div>
+
   <header class="encabezado">
     <div class="contenedor encabezado__interior">
       <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo de Gazanias Lingerie" width="46" height="46"><span>Gazanias <em>Lingerie</em></span></a>
       <nav class="menu" aria-label="Principal">
         <a href="#prendas">Prendas</a>
-        <a href="#clientas">Clientas felices</a>
+        <a href="#guias">Catálogos</a>
+        <a href="#clientas" id="menuClientas">Clientas felices</a>
         <a href="#contacto">Contacto</a>
       </nav>
-      <button class="boton-carrito" id="abrirCarrito" aria-label="Abrir carrito">
-        Carrito <span class="contador" id="contadorCarrito">0</span>
-      </button>
+      <button class="boton-carrito" id="abrirCarrito" aria-label="Abrir carrito">Carrito <span class="contador" id="contadorCarrito">0</span></button>
     </div>
   </header>
 
   <main id="inicio">
-    <!-- PORTADA -->
     <section class="portada">
       <div class="contenedor portada__interior">
         <div class="portada__contenido">
           <p class="portada__sub">Lima, Perú · Desde 2023</p>
-          <h1>Donde la seducción florece</h1>
+          <h1>Donde la seducción <span class="cursiva">florece</span></h1>
           <p class="portada__texto">Seduce, conquista, ama. Lencería desde S/ 25 con envíos nacionales y contraentrega.</p>
           <div class="portada__botones">
             <a class="boton" href="#prendas">Ver prendas</a>
             <a class="boton boton--claro" id="enlaceCatalogo" href="#" target="_blank" rel="noopener noreferrer">Solicita el catálogo</a>
           </div>
         </div>
-        <div class="portada__logo">
-          <img src="img/logo.png" alt="Gazanias Lingerie" width="360" height="360">
-        </div>
+        <!-- Collage de fotos (se arma desde funciones.js: fotosPortada) -->
+        <div class="portada__fotos" id="fotosPortada"></div>
       </div>
     </section>
 
-    <!-- BENEFICIOS -->
     <section class="beneficios" aria-label="Beneficios">
       <ul class="contenedor beneficios__lista">
         <li><strong>Desde S/ 25</strong><span>Lencería para todas</span></li>
@@ -60,28 +57,35 @@
       </ul>
     </section>
 
-    <!-- PRENDAS -->
     <section class="seccion" id="prendas">
       <div class="contenedor">
+        <p class="etiqueta">Colección</p>
         <h2 class="titulo-seccion">Nuestras prendas</h2>
-        <p class="subtitulo-seccion">Elige tu favorita, agrégala al carrito y envía tu pedido por WhatsApp.</p>
-        <!-- Las tarjetas se generan desde funciones.js (listaProductos) -->
+        <p class="subtitulo-seccion">Elige tu talla, toca la foto para verla completa y envía tu pedido por WhatsApp.</p>
+        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por talla"></div>
         <div class="rejilla" id="rejillaProductos"></div>
       </div>
     </section>
 
-    <!-- CLIENTAS FELICES -->
-    <section class="seccion seccion--vino" id="clientas">
+    <section class="seccion seccion--vino" id="guias">
       <div class="contenedor">
+        <p class="etiqueta">Todo en un vistazo</p>
+        <h2 class="titulo-seccion">Catálogos y cómo comprar</h2>
+        <p class="subtitulo-seccion">Mira el catálogo completo de tu talla y conoce el proceso de compra paso a paso.</p>
+        <div class="rejilla rejilla--guias" id="rejillaGuias"></div>
+      </div>
+    </section>
+
+    <section class="seccion" id="clientas">
+      <div class="contenedor">
+        <p class="etiqueta">Con amor</p>
         <h2 class="titulo-seccion">Clientas felices</h2>
         <p class="subtitulo-seccion">Ellas ya lucen su Gazanias. Tú puedes ser la siguiente.</p>
-        <!-- Las fotos se generan desde funciones.js (listaClientas) -->
         <div class="rejilla rejilla--clientas" id="rejillaClientas"></div>
       </div>
     </section>
 
-    <!-- CONTACTO -->
-    <section class="seccion" id="contacto">
+    <section class="seccion seccion--vino" id="contacto">
       <div class="contenedor">
         <h2 class="titulo-seccion">Contáctanos</h2>
         <div class="enlaces" id="rejillaEnlaces"></div>
@@ -89,13 +93,15 @@
     </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
   <footer class="pie">
     <div class="contenedor pie__interior">
       <p>© <span id="anioActual"></span> Gazanias Lingerie. Todos los derechos reservados.</p>
-      <p>Hecho por <strong>ArcoDev</strong></p>
+      <p>Hecho con ♥ por <strong>ArcoDev</strong></p>
     </div>
   </footer>
+
+  <!-- VISOR DE FOTOS -->
+  <div class="visor" id="visor" aria-hidden="true"><button class="visor__cerrar" id="cerrarVisor" aria-label="Cerrar">&times;</button><img id="visorImagen" alt=""></div>
 
   <!-- CARRITO LATERAL -->
   <div class="velo" id="velo"></div>
