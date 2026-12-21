@@ -110,10 +110,58 @@ button { font: inherit; cursor: pointer; }
 .enlace h3 { font: 700 1.5rem "Cormorant Garamond", serif; color: var(--vino); }
 .enlace p { color: var(--suave); }
 
+/* ========== Proceso de compra ========== */
+.seccion--rosa { background: linear-gradient(180deg, var(--crema), var(--rosa)); }
+.aparecer { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+.aparecer.visible { opacity: 1; transform: none; }
+.pasos { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2.4rem 1.6rem; margin-top: 2.4rem; }
+.paso { position: relative; background: var(--blanco); border-radius: 18px; border-top: 4px solid var(--oro); padding: 2.8rem 1.6rem 2.2rem; text-align: center; box-shadow: 0 8px 26px rgba(61, 7, 16, .12); transition: transform .3s, box-shadow .3s; }
+.paso:hover { transform: translateY(-8px); box-shadow: 0 20px 44px rgba(122, 15, 31, .25); }
+.paso__numero { position: absolute; top: -28px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--vino), var(--vino-oscuro)); color: var(--oro); border: 2px solid var(--oro); font: 700 1.9rem "Cormorant Garamond", serif; }
+.paso h3 { font: 700 1.7rem/1.2 "Cormorant Garamond", serif; color: var(--vino); margin-bottom: .6rem; }
+.paso p { color: var(--suave); font-size: 1.02rem; }
+.proceso__accion { text-align: center; margin-top: 3rem; }
+.proceso__accion .boton { background: var(--vino); color: var(--blanco); font-size: 1.1rem; padding: 1rem 2.6rem; }
+.proceso__accion .boton:hover { background: var(--vino-oscuro); }
+
+/* ========== Deslizador de entregas ========== */
+.deslizador { position: relative; }
+.deslizador__pista { display: flex; gap: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .6rem .3rem 1.2rem; scrollbar-width: none; }
+.deslizador__pista::-webkit-scrollbar { display: none; }
+.tarjeta-entrega { position: relative; flex: 0 0 calc((100% - 2.8rem) / 3); scroll-snap-align: start; border-radius: 16px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .5); background: var(--negro-vino); transition: transform .4s, box-shadow .4s; }
+.tarjeta-entrega:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+.tarjeta-entrega .foto img { object-fit: cover; }
+.tarjeta-entrega:hover .foto img { transform: scale(1.06); }
+.tarjeta-entrega__etiqueta { position: absolute; left: .8rem; bottom: .8rem; z-index: 2; padding: .25rem .9rem; border-radius: 999px; border: 1px solid var(--oro); background: rgba(31, 4, 9, .82); color: var(--blanco); font-size: .85rem; backdrop-filter: blur(4px); }
+.deslizador__flecha { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--oro); background: rgba(31, 4, 9, .88); color: var(--oro); font-size: 1.2rem; transition: background .25s, color .25s; }
+.deslizador__flecha:hover { background: var(--oro); color: var(--vino-oscuro); }
+.deslizador__flecha--izq { left: -14px; }
+.deslizador__flecha--der { right: -14px; }
+
 /* ========== Pie ========== */
-.pie { background: var(--negro-vino); border-top: 1px solid rgba(217, 164, 65, .4); padding: 1.6rem 0; color: rgba(255, 255, 255, .75); font-size: .9rem; }
-.pie__interior { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; }
+#contacto { padding-bottom: 7rem; }
+.pie { position: relative; background: linear-gradient(160deg, var(--negro-vino), var(--vino-oscuro)); border-top: 1px solid rgba(217, 164, 65, .4); color: rgba(255, 255, 255, .75); }
+.pie__rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr .9fr; gap: 2.5rem; padding: 4rem 0 3rem; align-items: start; }
+.pie .logo { font-size: 1.6rem; margin-bottom: 1.2rem; }
+.pie .logo img { width: 46px; height: 46px; }
+.pie__marca p { margin-bottom: .6rem; max-width: 34ch; }
+.pie__columna h3 { font: 700 1.4rem "Cormorant Garamond", serif; color: var(--blanco); margin-bottom: 1rem; }
+.pie__columna a { display: block; padding: .25rem 0; transition: color .2s, transform .2s; }
+.pie__columna a:hover { color: var(--oro); transform: translateX(4px); }
+.pie__foto { justify-self: end; width: min(100%, 220px); aspect-ratio: 3 / 5; margin-top: -6rem; border-radius: 999px 999px 14px 14px; overflow: hidden; border: 1px solid rgba(217, 164, 65, .8); background: linear-gradient(160deg, #a3182c, var(--vino-oscuro)); box-shadow: 0 20px 40px rgba(0, 0, 0, .5); }
+.pie__foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pie__base { border-top: 1px solid rgba(255, 255, 255, .12); font-size: .9rem; }
+.pie__base-interior { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.3rem 0; }
 .pie strong { color: var(--oro); }
+
+/* ========== Botones flotantes ========== */
+.flotante { position: fixed; right: 1.2rem; z-index: 15; display: grid; place-items: center; border: 0; border-radius: 50%; box-shadow: 0 8px 22px rgba(0, 0, 0, .4); transition: transform .25s, opacity .3s, visibility .3s; }
+.flotante:hover { transform: scale(1.1); }
+.flotante--whatsapp { bottom: 1.2rem; width: 58px; height: 58px; animation: pulso 2.4s infinite; }
+.flotante--whatsapp svg { width: 100%; height: 100%; }
+.flotante--subir { bottom: 5.6rem; right: 1.6rem; width: 48px; height: 48px; background: var(--oro); color: var(--vino-oscuro); font-size: 1.4rem; font-weight: 700; opacity: 0; visibility: hidden; }
+.flotante--subir.visible { opacity: 1; visibility: visible; }
+@keyframes pulso { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, .6); } 70% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
 
 /* ========== Visor de fotos ========== */
 .visor { position: fixed; inset: 0; z-index: 40; background: rgba(15, 2, 5, .93); display: grid; place-items: center; padding: 1rem; opacity: 0; visibility: hidden; transition: .3s; }
@@ -152,10 +200,16 @@ button { font: inherit; cursor: pointer; }
   .titulo-seccion { font-size: 2.3rem; }
   .rejilla { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
   .producto__nombre { font-size: 1.1rem; }
-  .pie__interior { justify-content: center; text-align: center; }
+  .pie__rejilla { grid-template-columns: 1fr 1fr; padding-top: 3rem; }
+  .pie__marca { grid-column: 1 / -1; }
+  .pie__foto { grid-column: 1 / -1; justify-self: center; margin-top: 0; width: 200px; }
+  .pie__base-interior { justify-content: center; text-align: center; }
+  .tarjeta-entrega { flex-basis: 78%; }
+  .deslizador__flecha--izq { left: 4px; }
+  .deslizador__flecha--der { right: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
+  * { transition: none !important; animation: none !important; }
   .petalos { display: none; }
 }
