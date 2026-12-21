@@ -44,12 +44,22 @@ const fotosPortada = [
   "talla_m/set_lover_borgona_m"
 ];
 
-// ---------- 4. CLIENTAS FELICES (fotos en img/clientes/) ----------
-// Agrega una línea por cada foto nueva. Si ninguna carga, la sección se oculta sola.
+// Foto bonita del pie de página (arco). Cámbiala por la que más te guste.
+const fotoPie = "talla_m/set_bella_m";
+
+// ---------- 4. CLIENTAS FELICES Y ENTREGAS ----------
+// El orden de la lista es el orden del deslizador (la clienta feliz va primero).
+// Para agregar una foto: guárdala y añade una línea { ruta, etiqueta }.
+// Si ninguna foto carga, la sección se oculta sola.
 const listaClientas = [
-  "img/clientes/entrega_pedidos_1.png",
-  "img/clientes/entrega_pedidos_2.png",
-  "img/clientes/entrega_pedidos_3.png"
+  { ruta: "img/clientes/Clientes_feliz.png",    etiqueta: "Clienta feliz" },
+  { ruta: "img/clientes/entrega_pedidos_1.png", etiqueta: "Entrega de pedido" },
+  { ruta: "img/clientes/entrega_pedidos_2.png", etiqueta: "Entrega de pedido" },
+  { ruta: "img/clientes/entrega_pedidos_3.png", etiqueta: "Entrega de pedido" },
+  { ruta: "img/clientes/entrega_pedidos_4.png", etiqueta: "Entrega de pedido" },
+  { ruta: "img/entregas_olva_1.png",            etiqueta: "Envío por Olva Courier" },
+  { ruta: "img/entregas_olva_2.png",            etiqueta: "Envío por Olva Courier" },
+  { ruta: "img/entregas_shalom.png",            etiqueta: "Envío por Shalom" }
 ];
 
 // ---------- 5. ENLACES DE CONTACTO ----------
@@ -216,28 +226,59 @@ function pintarProductos() {
 });
 pintarProductos();
 
-// Clientas felices: si ninguna foto carga, se oculta la sección
-const rejillaClientas = document.getElementById("rejillaClientas");
-let clientasFallidas = 0;
-listaClientas.forEach((ruta, posicion) => {
-  const clienta = document.createElement("div");
-  clienta.className = "clienta";
+// Clientas felices y entregas: deslizador con transiciones
+const deslizador = document.getElementById("deslizador");
+const pistaEntregas = document.getElementById("rejillaClientas");
+let entregasFallidas = 0;
+
+listaClientas.forEach((item) => {
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "tarjeta-entrega";
+
   const marco = document.createElement("button");
   marco.className = "foto";
-  const imagen = crearImagen(ruta, `Clienta feliz ${posicion + 1}`);
+  marco.setAttribute("aria-label", "Ver foto completa: " + item.etiqueta);
+  const imagen = crearImagen(item.ruta, item.etiqueta);
   imagen.addEventListener("error", () => {
-    clienta.remove();
-    clientasFallidas++;
-    if (clientasFallidas === listaClientas.length) {
+    tarjeta.remove();
+    entregasFallidas++;
+    if (entregasFallidas === listaClientas.length) {
       document.getElementById("clientas").hidden = true;
       document.getElementById("menuClientas").hidden = true;
     }
   });
   marco.appendChild(imagen);
-  marco.addEventListener("click", () => abrirVisor(ruta, "Clienta feliz"));
-  clienta.appendChild(marco);
-  rejillaClientas.appendChild(clienta);
+  marco.addEventListener("click", () => abrirVisor(item.ruta, item.etiqueta));
+
+  const etiqueta = document.createElement("span");
+  etiqueta.className = "tarjeta-entrega__etiqueta";
+  etiqueta.textContent = item.etiqueta;
+
+  tarjeta.append(marco, etiqueta);
+  pistaEntregas.appendChild(tarjeta);
 });
+
+// Mueve el deslizador una tarjeta; al llegar al final vuelve al inicio
+let temporizadorEntregas = null;
+function moverEntregas(sentido) {
+  const tarjeta = pistaEntregas.querySelector(".tarjeta-entrega");
+  if (!tarjeta) return;
+  const separacion = parseFloat(getComputedStyle(pistaEntregas).columnGap) || 0;
+  const paso = tarjeta.getBoundingClientRect().width + separacion;
+  const alFinal = pistaEntregas.scrollLeft + pistaEntregas.clientWidth >= pistaEntregas.scrollWidth - 4;
+  if (sentido > 0 && alFinal) pistaEntregas.scrollTo({ left: 0, behavior: "smooth" });
+  else if (sentido < 0 && pistaEntregas.scrollLeft <= 4) pistaEntregas.scrollTo({ left: pistaEntregas.scrollWidth, behavior: "smooth" });
+  else pistaEntregas.scrollBy({ left: sentido * paso, behavior: "smooth" });
+}
+function iniciarEntregas() { if (!menosMovimiento) temporizadorEntregas = setInterval(() => moverEntregas(1), 4000); }
+function detenerEntregas() { clearInterval(temporizadorEntregas); }
+
+document.getElementById("flechaIzq").addEventListener("click", () => { moverEntregas(-1); detenerEntregas(); iniciarEntregas(); });
+document.getElementById("flechaDer").addEventListener("click", () => { moverEntregas(1); detenerEntregas(); iniciarEntregas(); });
+deslizador.addEventListener("mouseenter", detenerEntregas);
+deslizador.addEventListener("mouseleave", () => { detenerEntregas(); iniciarEntregas(); });
+deslizador.addEventListener("touchstart", detenerEntregas, { passive: true });
+iniciarEntregas();
 
 // Enlaces de contacto
 const rejillaEnlaces = document.getElementById("rejillaEnlaces");
@@ -358,3 +399,46 @@ document.getElementById("pedirWhatsApp").addEventListener("click", () => {
 });
 
 pintarCarrito();
+
+// ---------- 12. PIE DE PÁGINA, BOTONES FLOTANTES Y ANIMACIONES ----------
+document.getElementById("pieInstagram").href = direccionInstagram;
+document.getElementById("pieTikTok").href = direccionTikTok;
+
+// WhatsApp de consultas (botón flotante y pie): usa el número del catálogo
+const mensajeConsulta = "Hola Gazanias Lingerie, quisiera más información, por favor.";
+const direccionConsulta = `https://wa.me/${numeroCatalogo}?text=${encodeURIComponent(mensajeConsulta)}`;
+document.getElementById("pieWhatsApp").href = direccionConsulta;
+document.getElementById("whatsappFlotante").href = direccionConsulta;
+
+// Foto bonita del pie (si no carga, se oculta)
+const imagenPie = document.getElementById("fotoPie");
+imagenPie.src = rutaFoto(fotoPie);
+imagenPie.addEventListener("error", () => { imagenPie.parentElement.hidden = true; });
+
+// Botón de volver arriba: aparece al bajar la página
+const botonSubir = document.getElementById("botonSubir");
+window.addEventListener("scroll", () => botonSubir.classList.toggle("visible", window.scrollY > 600), { passive: true });
+botonSubir.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// Aparición suave de títulos, pasos y enlaces al hacer scroll
+const elementosAnimados = document.querySelectorAll(".seccion .etiqueta, .seccion .titulo-seccion, .seccion .subtitulo-seccion, .paso, .deslizador, .enlace");
+if (!menosMovimiento && "IntersectionObserver" in window) {
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (!entrada.isIntersecting) return;
+      const elemento = entrada.target;
+      elemento.classList.add("visible");
+      observador.unobserve(elemento);
+      // Al terminar, se quita la animación para que el efecto hover funcione normal
+      setTimeout(() => { elemento.classList.remove("aparecer", "visible"); elemento.style.transitionDelay = ""; }, 1400);
+    });
+  }, { threshold: 0.15 });
+  elementosAnimados.forEach((elemento) => {
+    elemento.classList.add("aparecer");
+    if (elemento.classList.contains("paso")) elemento.style.transitionDelay = ([...elemento.parentElement.children].indexOf(elemento) * 0.15) + "s";
+    observador.observe(elemento);
+  });
+}
+
+// ---------- 13. AÑO DEL PIE ----------
+document.getElementById("anioActual").textContent = new Date().getFullYear();
