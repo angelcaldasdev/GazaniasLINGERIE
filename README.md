@@ -4,21 +4,19 @@ Página web de venta de lencería **Gazanias Lingerie** (Lima, Perú), con una e
 
 🔗 **Demo en vivo:** [angelcaldasdev.github.io/GazaniasLINGERIE](https://angelcaldasdev.github.io/GazaniasLINGERIE/)
 
-<!-- Agrega aquí una captura de la página: -->
-<!-- ![Vista previa](img/vista-previa.png) -->
+![Vista previa de Gazanias Lingerie](img/vista-previa.png)
 
 ---
 
 ## ✨ Características
 
-- **Portada** con collage de fotos en arco, pétalos y corazones flotando.
+- **Portada** con carrusel de 5 fotos grandes en forma de arco que se van pasando solas, con pétalos y corazones flotando.
 - **Prendas organizadas por talla** (S, M, L, XL) con filtros.
 - **Visor de fotos** para ver cada imagen completa (incluye nombre y precio de la foto).
-- **Catálogos y proceso de compra** por talla.
 - **Carrito de compras** que se conserva al recargar la página (`localStorage`).
 - **Pedido por WhatsApp**: el carrito genera un mensaje con prendas, tallas y total.
-- **Enlaces** a WhatsApp (catálogo), TikTok e Instagram.
-- **Sección de clientas felices** que se oculta sola si no hay fotos.
+- **Solicitud de catálogo** por un WhatsApp aparte, y enlaces a TikTok e Instagram.
+- **Clientas felices**: fotos de pedidos entregados (la sección se oculta sola si no hay fotos).
 - **Diseño responsive**: se adapta a celular, tablet y computadora.
 - Respeta la preferencia de movimiento reducido del sistema (`prefers-reduced-motion`).
 
@@ -48,7 +46,8 @@ GazaniasLINGERIE/
     ├── favicon-32.png
     ├── favicon-192.png
     ├── apple-touch-icon.png
-    ├── clientes/            # fotos de clientas felices
+    ├── vista-previa.png     # captura que se muestra en este README
+    ├── clientes/            # fotos de pedidos entregados (entrega_pedidos_1.png, ...)
     └── productos/
         ├── talla_s/
         ├── talla_m/
@@ -56,7 +55,7 @@ GazaniasLINGERIE/
         └── talla_xl/
 ```
 
-Dentro de cada carpeta de talla van las fotos de las prendas (`set_lila_s.png`), el catálogo (`catalogo_s.png`) y el proceso de compra.
+Dentro de cada carpeta de talla van las fotos de las prendas (`set_lila_s.png`).
 
 ## 🚀 Cómo ejecutarlo en tu computadora
 
@@ -95,9 +94,11 @@ const nombresPersonalizados = {
 };
 ```
 
-**Cambiar las fotos de la portada:** edita la lista `fotosPortada`.
+**Cambiar las fotos del carrusel de la portada:** edita la lista `fotosPortada` (5 fotos).
 
-**Cambiar número de WhatsApp o redes:** edita las constantes `numeroWhatsApp`, `direccionTikTok` y `direccionInstagram` al inicio del archivo.
+**Agregar fotos de clientas:** guarda la foto en `img/clientes/` y añade su ruta a `listaClientas`.
+
+**Cambiar número de WhatsApp o redes:** edita las constantes `numeroWhatsApp` (pedidos), `numeroCatalogo` (solicitar catálogo), `direccionTikTok` y `direccionInstagram` al inicio del archivo.
 
 ## 🌐 Publicación (GitHub Pages)
 
