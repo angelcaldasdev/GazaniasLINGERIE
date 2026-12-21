@@ -4,7 +4,8 @@
    ========================================================== */
 
 // ---------- 0. DATOS DE LA TIENDA ----------
-const numeroWhatsApp = "51935439193";
+const numeroWhatsApp = "51935439193";   // pedidos del carrito: +51 935 439 193
+const numeroCatalogo = "51912129326";   // solicitar catálogo: +51 912 129 326
 const direccionTikTok = "https://www.tiktok.com/@gazaniaslingerie.pe";
 const direccionInstagram = "https://www.instagram.com/gazaniaslingerie.pe/";
 
@@ -22,43 +23,42 @@ const prendasPorTalla = {
 // Formato:  nombre_del_archivo: precio,   Ejemplo:  set_lila_s: 35,
 // Si una prenda no tiene precio aquí, la tarjeta dice "Precio en la foto".
 const precios = {
-  // set_lila_s: 35,
-  // set_victoria_s: 40,
+  // Leídos de tu captura de pantalla (verifícalos):
+  set_lily_l: 38,
+  set_bella_m: 38,
+  set_rita_xl: 35,
+  // set_lila_s: 35,   <- agrega los demás así
 };
 
 // Nombre de la prenda: por defecto sale del archivo (set_lila_s -> "Set Lila").
 // Si quieres otro nombre, escríbelo aquí:  set_lila_s: "Set Lila de Encaje",
 const nombresPersonalizados = {};
 
-// ---------- 3. CATÁLOGOS Y PROCESO DE COMPRA (por talla) ----------
-const guias = [
-  { talla: "S",  archivo: "talla_s/catalogo_s",   titulo: "Catálogo talla S" },
-  { talla: "M",  archivo: "talla_m/catalogo_m",   titulo: "Catálogo talla M" },
-  { talla: "L",  archivo: "talla_l/catalogo_l",   titulo: "Catálogo talla L" },
-  { talla: "XL", archivo: "talla_xl/catalogo_xl", titulo: "Catálogo talla XL" },
-  { talla: "S",  archivo: "talla_s/proceso_compra_s",     titulo: "Cómo comprar (S)" },
-  { talla: "M",  archivo: "talla_m/proceso_de_compra_m",  titulo: "Cómo comprar (M)" },
-  { talla: "L",  archivo: "talla_l/proceso_de_compra_l",  titulo: "Cómo comprar (L)" }
+// ---------- 3. FOTOS DEL CARRUSEL DE LA PORTADA (5 fotos) ----------
+// "carpeta/archivo" sin ".png". Cambia estas por tus 5 mejores fotos.
+const fotosPortada = [
+  "talla_l/set_lily_l",
+  "talla_m/set_bella_m",
+  "talla_xl/set_rita_xl",
+  "talla_s/set_isabel_rojo_s",
+  "talla_m/set_lover_borgona_m"
 ];
 
-// ---------- 4. FOTOS DE LA PORTADA (3 arcos) ----------
-// Cambia por tus 3 mejores fotos: "carpeta/archivo" sin ".png"
-const fotosPortada = ["talla_l/set_lily_l", "talla_m/set_bella_m", "talla_xl/set_rita_xl"];
-
-// ---------- 5. CLIENTAS FELICES (img/clientes/) ----------
-// Si ninguna foto existe, la sección se oculta sola.
+// ---------- 4. CLIENTAS FELICES (fotos en img/clientes/) ----------
+// Agrega una línea por cada foto nueva. Si ninguna carga, la sección se oculta sola.
 const listaClientas = [
-  "img/clientes/clienta-1.jpg", "img/clientes/clienta-2.jpg", "img/clientes/clienta-3.jpg",
-  "img/clientes/clienta-4.jpg", "img/clientes/clienta-5.jpg", "img/clientes/clienta-6.jpg"
+  "img/clientes/entrega_pedidos_1.png",
+  "img/clientes/entrega_pedidos_2.png",
+  "img/clientes/entrega_pedidos_3.png"
 ];
 
-// ---------- 6. ENLACES DE CONTACTO ----------
+// ---------- 5. ENLACES DE CONTACTO ----------
 const iconoWhatsApp = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3L5.2 19l3.6-1a6.8 6.8 0 1 0 3.2-12.8Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 9.2c.3 2.6 2.6 4.9 5.2 5.2l.9-1.2-1.6-.8-.8.6a3.6 3.6 0 0 1-1.6-1.6l.6-.8-.8-1.6Z" fill="#fff"/></svg>`;
 const iconoTikTok = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#25F4EE" stroke-width="2" transform="translate(-.7 -.7)"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#FE2C55" stroke-width="2" transform="translate(.7 .7)"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
 const iconoInstagram = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="degradadoInstagram" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#degradadoInstagram)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg>`;
 
 const mensajeCatalogo = "Hola Gazanias Lingerie, solicito el catálogo, por favor.";
-const direccionCatalogo = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensajeCatalogo)}`;
+const direccionCatalogo = `https://wa.me/${numeroCatalogo}?text=${encodeURIComponent(mensajeCatalogo)}`;
 const listaEnlaces = [
   { titulo: "Solicita el catálogo", detalle: "Te lo enviamos por WhatsApp.", direccion: direccionCatalogo, icono: iconoWhatsApp },
   { titulo: "TikTok", detalle: "@gazaniaslingerie.pe", direccion: direccionTikTok, icono: iconoTikTok },
@@ -120,13 +120,58 @@ function crearFotoClicable(ruta, descripcion) {
 }
 
 // ---------- 9. PORTADA, PRENDAS, GUÍAS, CLIENTAS, ENLACES ----------
-const contenedorPortada = document.getElementById("fotosPortada");
-fotosPortada.forEach((archivo) => {
-  const arco = document.createElement("div");
-  arco.className = "arco";
-  arco.appendChild(crearImagen(rutaFoto(archivo), "Lencería Gazanias"));
-  contenedorPortada.appendChild(arco);
+// Carrusel de portada: las fotos se van pasando solas
+const carrusel = document.getElementById("carrusel");
+const marcoCarrusel = document.getElementById("carruselMarco");
+const puntosCarrusel = document.getElementById("carruselPuntos");
+const diapositivas = [];
+let indiceActual = 0;
+let temporizador = null;
+const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function mostrarDiapositiva(indice) {
+  diapositivas.forEach((d, n) => {
+    d.elemento.classList.toggle("activa", n === indice);
+    d.punto.classList.toggle("activo", n === indice);
+  });
+  indiceActual = indice;
+}
+
+// Pasa a la siguiente foto que sí cargó
+function pasarSiguiente() {
+  for (let paso = 1; paso <= diapositivas.length; paso++) {
+    const indice = (indiceActual + paso) % diapositivas.length;
+    if (!diapositivas[indice].rota) { mostrarDiapositiva(indice); return; }
+  }
+}
+function iniciarCarrusel() { if (!menosMovimiento) temporizador = setInterval(pasarSiguiente, 4500); }
+function detenerCarrusel() { clearInterval(temporizador); }
+
+fotosPortada.forEach((archivo, posicion) => {
+  const elemento = document.createElement("div");
+  elemento.className = "diapositiva" + (posicion === 0 ? " activa" : "");
+  const imagen = crearImagen(rutaFoto(archivo), "Lencería Gazanias");
+  imagen.loading = "eager";
+  elemento.appendChild(imagen);
+  marcoCarrusel.appendChild(elemento);
+
+  const punto = document.createElement("button");
+  punto.className = "carrusel__punto" + (posicion === 0 ? " activo" : "");
+  punto.setAttribute("aria-label", "Ver foto " + (posicion + 1));
+  punto.addEventListener("click", () => { mostrarDiapositiva(posicion); detenerCarrusel(); iniciarCarrusel(); });
+  puntosCarrusel.appendChild(punto);
+
+  const diapositiva = { elemento, punto, rota: false };
+  diapositivas.push(diapositiva);
+  imagen.addEventListener("error", () => {
+    diapositiva.rota = true;
+    punto.hidden = true;
+    if (indiceActual === posicion) pasarSiguiente();
+  });
 });
+carrusel.addEventListener("mouseenter", detenerCarrusel);
+carrusel.addEventListener("mouseleave", () => { detenerCarrusel(); iniciarCarrusel(); });
+iniciarCarrusel();
 
 // Filtros por talla
 const rejillaProductos = document.getElementById("rejillaProductos");
@@ -170,19 +215,6 @@ function pintarProductos() {
   contenedorFiltros.appendChild(boton);
 });
 pintarProductos();
-
-// Catálogos y proceso de compra
-const rejillaGuias = document.getElementById("rejillaGuias");
-guias.forEach((guia) => {
-  const ruta = rutaFoto(guia.archivo);
-  const figura = document.createElement("figure");
-  figura.className = "guia";
-  figura.appendChild(crearFotoClicable(ruta, guia.titulo));
-  const texto = document.createElement("figcaption");
-  texto.textContent = guia.titulo;
-  figura.appendChild(texto);
-  rejillaGuias.appendChild(figura);
-});
 
 // Clientas felices: si ninguna foto carga, se oculta la sección
 const rejillaClientas = document.getElementById("rejillaClientas");
@@ -326,4 +358,3 @@ document.getElementById("pedirWhatsApp").addEventListener("click", () => {
 });
 
 pintarCarrito();
-document.getElementById("anioActual").textContent = new Date().getFullYear();
