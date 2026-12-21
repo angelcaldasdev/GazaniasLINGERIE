@@ -20,10 +20,9 @@
 
   <header class="encabezado">
     <div class="contenedor encabezado__interior">
-      <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo de Gazanias Lingerie" width="46" height="46"><span>Gazanias <em>Lingerie</em></span></a>
+      <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo de Gazanias Lingerie" width="55" height="55"><span>Gazanias <em>Lingerie</em></span></a>
       <nav class="menu" aria-label="Principal">
         <a href="#prendas">Prendas</a>
-        <a href="#guias">Catálogos</a>
         <a href="#clientas" id="menuClientas">Clientas felices</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -43,8 +42,11 @@
             <a class="boton boton--claro" id="enlaceCatalogo" href="#" target="_blank" rel="noopener noreferrer">Solicita el catálogo</a>
           </div>
         </div>
-        <!-- Collage de fotos (se arma desde funciones.js: fotosPortada) -->
-        <div class="portada__fotos" id="fotosPortada"></div>
+        <!-- Carrusel de 5 fotos (se arma desde funciones.js: fotosPortada) -->
+        <div class="carrusel" id="carrusel" aria-label="Fotos destacadas">
+          <div class="carrusel__marco" id="carruselMarco"></div>
+          <div class="carrusel__puntos" id="carruselPuntos"></div>
+        </div>
       </div>
     </section>
 
@@ -67,25 +69,16 @@
       </div>
     </section>
 
-    <section class="seccion seccion--vino" id="guias">
-      <div class="contenedor">
-        <p class="etiqueta">Todo en un vistazo</p>
-        <h2 class="titulo-seccion">Catálogos y cómo comprar</h2>
-        <p class="subtitulo-seccion">Mira el catálogo completo de tu talla y conoce el proceso de compra paso a paso.</p>
-        <div class="rejilla rejilla--guias" id="rejillaGuias"></div>
-      </div>
-    </section>
-
-    <section class="seccion" id="clientas">
+    <section class="seccion seccion--vino" id="clientas">
       <div class="contenedor">
         <p class="etiqueta">Con amor</p>
         <h2 class="titulo-seccion">Clientas felices</h2>
-        <p class="subtitulo-seccion">Ellas ya lucen su Gazanias. Tú puedes ser la siguiente.</p>
+        <p class="subtitulo-seccion">Pedidos entregados con amor. Ellas ya lucen su Gazanias, tú puedes ser la siguiente.</p>
         <div class="rejilla rejilla--clientas" id="rejillaClientas"></div>
       </div>
     </section>
 
-    <section class="seccion seccion--vino" id="contacto">
+    <section class="seccion" id="contacto">
       <div class="contenedor">
         <h2 class="titulo-seccion">Contáctanos</h2>
         <div class="enlaces" id="rejillaEnlaces"></div>
@@ -95,8 +88,7 @@
 
   <footer class="pie">
     <div class="contenedor pie__interior">
-      <p>© <span id="anioActual"></span> Gazanias Lingerie. Todos los derechos reservados.</p>
-      <p>Hecho con ♥ por <strong>ArcoDev</strong></p>
+      <p>Hecho por <strong>ArcoDev</strong></p>
     </div>
   </footer>
 
