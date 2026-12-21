@@ -16,7 +16,10 @@ Página web de venta de lencería **Gazanias Lingerie** (Lima, Perú), con una e
 - **Carrito de compras** que se conserva al recargar la página (`localStorage`).
 - **Pedido por WhatsApp**: el carrito genera un mensaje con prendas, tallas y total.
 - **Solicitud de catálogo** por un WhatsApp aparte, y enlaces a TikTok e Instagram.
-- **Clientas felices**: fotos de pedidos entregados (la sección se oculta sola si no hay fotos).
+- **Pie de página** con logo, enlaces, contacto y foto en arco.
+- **Botón flotante de WhatsApp** y botón para volver arriba.
+- **Clientas felices y entregas**: deslizador con transiciones (clienta feliz, entregas en persona y envíos por Shalom y Olva Courier). Se oculta solo si no hay fotos.
+- **Cómo comprar en 4 pasos**, con animaciones al hacer scroll.
 - **Diseño responsive**: se adapta a celular, tablet y computadora.
 - Respeta la preferencia de movimiento reducido del sistema (`prefers-reduced-motion`).
 
@@ -47,7 +50,9 @@ GazaniasLINGERIE/
     ├── favicon-192.png
     ├── apple-touch-icon.png
     ├── vista-previa.png     # captura que se muestra en este README
-    ├── clientes/            # fotos de pedidos entregados (entrega_pedidos_1.png, ...)
+    ├── clientes/            # Clientes_feliz.png, entrega_pedidos_1.png ... entrega_pedidos_4.png
+    ├── entregas_olva_1.png  # envíos por Olva Courier (también _2)
+    ├── entregas_shalom.png  # envíos por Shalom
     └── productos/
         ├── talla_s/
         ├── talla_m/
@@ -96,9 +101,11 @@ const nombresPersonalizados = {
 
 **Cambiar las fotos del carrusel de la portada:** edita la lista `fotosPortada` (5 fotos).
 
-**Agregar fotos de clientas:** guarda la foto en `img/clientes/` y añade su ruta a `listaClientas`.
+**Agregar fotos de clientas o entregas:** guarda la foto en `img/clientes/` y añade una línea `{ ruta, etiqueta }` a `listaClientas` (el orden de la lista es el orden del deslizador).
 
-**Cambiar número de WhatsApp o redes:** edita las constantes `numeroWhatsApp` (pedidos), `numeroCatalogo` (solicitar catálogo), `direccionTikTok` y `direccionInstagram` al inicio del archivo.
+**Cambiar la foto del pie de página:** edita la constante `fotoPie`.
+
+**Cambiar número de WhatsApp o redes:** edita las constantes `numeroWhatsApp` (pedidos), `numeroCatalogo` (solicitar catálogo), `direccionTikTok` y `direccionInstagram` (el botón flotante de WhatsApp y el pie usan `numeroCatalogo`) al inicio del archivo.
 
 ## 🌐 Publicación (GitHub Pages)
 
