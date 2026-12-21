@@ -23,6 +23,7 @@
       <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo de Gazanias Lingerie" width="55" height="55"><span>Gazanias <em>Lingerie</em></span></a>
       <nav class="menu" aria-label="Principal">
         <a href="#prendas">Prendas</a>
+        <a href="#proceso">Cómo comprar</a>
         <a href="#clientas" id="menuClientas">Clientas felices</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -69,12 +70,31 @@
       </div>
     </section>
 
+    <section class="seccion seccion--rosa" id="proceso">
+      <div class="contenedor">
+        <p class="etiqueta">Paso a paso</p>
+        <h2 class="titulo-seccion">Así de fácil es comprar</h2>
+        <p class="subtitulo-seccion">En 4 pasos tu Gazanias llega hasta ti.</p>
+        <ol class="pasos">
+          <li class="paso"><span class="paso__numero">1</span><h3>Elige tu talla</h3><p>Revisa nuestras secciones S, M, L y XL según tu talla.</p></li>
+          <li class="paso"><span class="paso__numero">2</span><h3>Escoge tus prendas</h3><p>Elige las que más te enamoren y agrégalas al carrito o tómales captura.</p></li>
+          <li class="paso"><span class="paso__numero">3</span><h3>Envíanos tu pedido</h3><p>Mándanos por WhatsApp las prendas que deseas e indícanos el distrito o provincia de envío.</p></li>
+          <li class="paso"><span class="paso__numero">4</span><h3>Recíbelo en 24 h hábiles</h3><p>Una vez concretado el pedido, te lo enviamos en las siguientes 24 horas hábiles.</p></li>
+        </ol>
+        <div class="proceso__accion"><a class="boton" href="#prendas">Elegir mis prendas</a></div>
+      </div>
+    </section>
+
     <section class="seccion seccion--vino" id="clientas">
       <div class="contenedor">
-        <p class="etiqueta">Con amor</p>
+        <p class="etiqueta">Entregas con amor</p>
         <h2 class="titulo-seccion">Clientas felices</h2>
-        <p class="subtitulo-seccion">Pedidos entregados con amor. Ellas ya lucen su Gazanias, tú puedes ser la siguiente.</p>
-        <div class="rejilla rejilla--clientas" id="rejillaClientas"></div>
+        <p class="subtitulo-seccion">Así llegan nuestros pedidos: entregas en persona y envíos por Shalom y Olva Courier.</p>
+        <div class="deslizador" id="deslizador">
+          <button class="deslizador__flecha deslizador__flecha--izq" id="flechaIzq" aria-label="Anterior">&#10094;</button>
+          <div class="deslizador__pista" id="rejillaClientas"></div>
+          <button class="deslizador__flecha deslizador__flecha--der" id="flechaDer" aria-label="Siguiente">&#10095;</button>
+        </div>
       </div>
     </section>
 
@@ -87,10 +107,40 @@
   </main>
 
   <footer class="pie">
-    <div class="contenedor pie__interior">
-      <p>Hecho por <strong>ArcoDev</strong></p>
+    <div class="contenedor pie__rejilla">
+      <div class="pie__marca">
+        <a href="#inicio" class="logo"><img src="img/logo.png" alt="Logo de Gazanias Lingerie" width="55" height="55"><span>Gazanias <em>Lingerie</em></span></a>
+        <p>Lencería con estilo, seducción y amor. Envíos nacionales y contraentrega en Lima.</p>
+        <p>Lima, Perú · Desde 2023</p>
+      </div>
+      <nav class="pie__columna" aria-label="Enlaces del pie">
+        <h3>Gazanias Lingerie</h3>
+        <a href="#prendas">Prendas</a>
+        <a href="#proceso">Cómo comprar</a>
+        <a href="#clientas">Clientas felices</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="pie__columna">
+        <h3>Contáctanos</h3>
+        <a id="pieWhatsApp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp +51 912 129 326</a>
+        <a id="pieInstagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="pieTikTok" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+      <div class="pie__foto"><img id="fotoPie" alt="Lencería Gazanias" loading="lazy"></div>
+    </div>
+    <div class="pie__base">
+      <div class="contenedor pie__base-interior">
+        <p>© <span id="anioActual"></span> Gazanias Lingerie. Todos los derechos reservados.</p>
+        <p>Hecho por <strong>ArcoDev</strong></p>
+      </div>
     </div>
   </footer>
+
+  <!-- BOTONES FLOTANTES -->
+  <a class="flotante flotante--whatsapp" id="whatsappFlotante" href="#" target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3L5.2 19l3.6-1a6.8 6.8 0 1 0 3.2-12.8Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 9.2c.3 2.6 2.6 4.9 5.2 5.2l.9-1.2-1.6-.8-.8.6a3.6 3.6 0 0 1-1.6-1.6l.6-.8-.8-1.6Z" fill="#fff"/></svg>
+  </a>
+  <button class="flotante flotante--subir" id="botonSubir" aria-label="Volver arriba">&uarr;</button>
 
   <!-- VISOR DE FOTOS -->
   <div class="visor" id="visor" aria-hidden="true"><button class="visor__cerrar" id="cerrarVisor" aria-label="Cerrar">&times;</button><img id="visorImagen" alt=""></div>
