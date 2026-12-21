@@ -13,7 +13,7 @@ Página web de venta de lencería **Gazanias Lingerie** (Lima, Perú), con una e
 - **Portada** con carrusel de 5 fotos grandes en forma de arco que se van pasando solas, con pétalos y corazones flotando.
 - **Prendas organizadas por talla** (S, M, L, XL) con filtros.
 - **Visor de fotos** para ver cada imagen completa (incluye nombre y precio de la foto).
-- **Carrito de compras** que se conserva al recargar la página (`localStorage`).
+- **Carrito de compras** con miniatura de cada prenda, precio por unidad, subtotal y total; se conserva al recargar la página (`localStorage`).
 - **Pedido por WhatsApp**: el carrito genera un mensaje con prendas, tallas y total.
 - **Solicitud de catálogo** por un WhatsApp aparte, y enlaces a TikTok e Instagram.
 - **Pie de página** con logo, enlaces, contacto y foto en arco.
@@ -53,6 +53,8 @@ GazaniasLINGERIE/
     ├── clientes/            # Clientes_feliz.png, entrega_pedidos_1.png ... entrega_pedidos_4.png
     ├── entregas_olva_1.png  # envíos por Olva Courier (también _2)
     ├── entregas_shalom.png  # envíos por Shalom
+    ├── logo-olva.png        # logo de Olva Courier (pie de página)
+    ├── logo-shalom.png      # logo de Shalom (pie de página)
     └── productos/
         ├── talla_s/
         ├── talla_m/
