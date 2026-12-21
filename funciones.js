@@ -23,11 +23,32 @@ const prendasPorTalla = {
 // Formato:  nombre_del_archivo: precio,   Ejemplo:  set_lila_s: 35,
 // Si una prenda no tiene precio aquí, la tarjeta dice "Precio en la foto".
 const precios = {
-  // Leídos de tu captura de pantalla (verifícalos):
-  set_lily_l: 38,
+  // Talla S
+  set_ariel_blue_s: 40,
+  set_isabel_rojo_s: 33,
+  set_lila_s: 38,
+  set_purpura_s: 25,
+  set_victoria_s: 40,
+  // Talla M
+  babydoll_blue_m: 40,
+  lover_lila_m: 36,
   set_bella_m: 38,
-  set_rita_xl: 35,
-  // set_lila_s: 35,   <- agrega los demás así
+  set_clasic_red_m: 27,
+  set_kiara_m: 32,
+  set_lover_borgona_m: 36,
+  // Talla L
+  body_ross_l: 38,
+  set_blanca_l: 38,
+  set_leonela_l: 38,
+  set_lili_l: 38,
+  set_lily_l: 38,
+  set_mila_l: 38,
+  // Talla XL
+  set_carmesi_xl: 42,
+  set_fantasy_xl: 35,
+  set_mariela_xl: 40,
+  set_miss_xl: 30,
+  set_rita_xl: 35
 };
 
 // Nombre de la prenda: por defecto sale del archivo (set_lila_s -> "Set Lila").
@@ -63,8 +84,8 @@ const listaClientas = [
 ];
 
 // ---------- 5. ENLACES DE CONTACTO ----------
-const iconoWhatsApp = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#25D366"/><path d="M12 5.2a6.8 6.8 0 0 0-5.8 10.3L5.2 19l3.6-1a6.8 6.8 0 1 0 3.2-12.8Z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.6 9.2c.3 2.6 2.6 4.9 5.2 5.2l.9-1.2-1.6-.8-.8.6a3.6 3.6 0 0 1-1.6-1.6l.6-.8-.8-1.6Z" fill="#fff"/></svg>`;
-const iconoTikTok = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#25F4EE" stroke-width="2" transform="translate(-.7 -.7)"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#FE2C55" stroke-width="2" transform="translate(.7 .7)"/><path d="M13.5 5v8.6a2.6 2.6 0 1 1-2.6-2.6M13.5 5c.3 2 1.5 3.2 3.6 3.5" fill="none" stroke="#fff" stroke-width="2"/></svg>`;
+const iconoWhatsApp = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#25D366"/><g transform="translate(3,3) scale(.75)"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></g></svg>`;
+const iconoTikTok = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><path id="notaTikTok" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></defs><rect width="24" height="24" rx="6" fill="#000"/><g transform="translate(4,3.5) scale(.67)"><use href="#notaTikTok" fill="#25F4EE" transform="translate(-.8,-.8)"/><use href="#notaTikTok" fill="#FE2C55" transform="translate(.8,.8)"/><use href="#notaTikTok" fill="#fff"/></g></svg>`;
 const iconoInstagram = `<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="degradadoInstagram" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".55" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6.5" fill="url(#degradadoInstagram)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.7"/><circle cx="16.4" cy="7.6" r="1" fill="#fff"/></svg>`;
 
 const mensajeCatalogo = "Hola Gazanias Lingerie, solicito el catálogo, por favor.";
@@ -317,6 +338,7 @@ const velo = document.getElementById("velo");
 const listaCarrito = document.getElementById("listaCarrito");
 const totalCarrito = document.getElementById("totalCarrito");
 const contadorCarrito = document.getElementById("contadorCarrito");
+const resumenCarrito = document.getElementById("resumenCarrito");
 
 function guardarCarrito() {
   try { localStorage.setItem("carritoGazanias", JSON.stringify(carrito)); } catch (error) { /* sin almacenamiento */ }
@@ -350,21 +372,43 @@ function pintarCarrito() {
 
     const fila = document.createElement("div");
     fila.className = "item";
-    fila.innerHTML = `
-      <div><p class="item__nombre"></p><p class="item__detalle">Talla ${producto.talla}</p></div>
-      <p class="item__precio">${producto.precio !== null ? formatoPrecio(producto.precio * cantidad) : "Ver foto"}</p>
+
+    // Miniatura de la prenda
+    const foto = document.createElement("img");
+    foto.className = "item__foto";
+    foto.src = producto.imagen;
+    foto.alt = producto.nombre;
+    foto.addEventListener("error", () => { foto.style.visibility = "hidden"; });
+
+    // Nombre, talla, precio unitario y botones de cantidad
+    const info = document.createElement("div");
+    info.className = "item__info";
+    info.innerHTML = `
+      <p class="item__nombre"></p>
+      <p class="item__detalle"></p>
       <div class="item__cantidad">
         <button aria-label="Quitar una unidad">&minus;</button><span>${cantidad}</span><button aria-label="Agregar una unidad">+</button>
       </div>`;
-    fila.querySelector(".item__nombre").textContent = producto.nombre;
-    const botones = fila.querySelectorAll(".item__cantidad button");
+    info.querySelector(".item__nombre").textContent = producto.nombre;
+    info.querySelector(".item__detalle").textContent = producto.precio !== null
+      ? `Talla ${producto.talla} · ${formatoPrecio(producto.precio)} c/u`
+      : `Talla ${producto.talla}`;
+    const botones = info.querySelectorAll(".item__cantidad button");
     botones[0].addEventListener("click", () => cambiarCantidad(id, -1));
     botones[1].addEventListener("click", () => cambiarCantidad(id, 1));
+
+    // Subtotal de esta prenda (precio x cantidad)
+    const precioFila = document.createElement("p");
+    precioFila.className = "item__precio";
+    precioFila.textContent = producto.precio !== null ? formatoPrecio(producto.precio * cantidad) : "Ver foto";
+
+    fila.append(foto, info, precioFila);
     listaCarrito.appendChild(fila);
   });
 
   totalCarrito.textContent = hayPrecioPendiente ? "Se confirma por WhatsApp" : formatoPrecio(total);
   contadorCarrito.textContent = cantidadTotal;
+  resumenCarrito.textContent = cantidadTotal + (cantidadTotal === 1 ? " prenda" : " prendas");
 }
 
 function abrirPanel() { panelCarrito.classList.add("abierto"); panelCarrito.setAttribute("aria-hidden", "false"); velo.classList.add("visible"); }
@@ -439,6 +483,28 @@ if (!menosMovimiento && "IntersectionObserver" in window) {
     observador.observe(elemento);
   });
 }
+
+// Aliados de envío (pie de página). Guarda sus logos en img/logo-olva.png y img/logo-shalom.png.
+// Mientras no existan, se muestra una insignia con el nombre.
+const aliadosEnvio = [
+  { nombre: "Olva Courier", logo: "img/logo-olva.png" },
+  { nombre: "Shalom", logo: "img/logo-shalom.png" }
+];
+const iconoCamion = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>';
+const contenedorAliados = document.getElementById("logosAliados");
+aliadosEnvio.forEach((aliado) => {
+  const insignia = document.createElement("span");
+  insignia.className = "aliado";
+  const logo = document.createElement("img");
+  logo.src = aliado.logo;
+  logo.alt = aliado.nombre;
+  logo.addEventListener("error", () => {
+    insignia.innerHTML = iconoCamion + "<span></span>";
+    insignia.querySelector("span").textContent = aliado.nombre;
+  });
+  insignia.appendChild(logo);
+  contenedorAliados.appendChild(insignia);
+});
 
 // ---------- 13. AÑO DEL PIE ----------
 document.getElementById("anioActual").textContent = new Date().getFullYear();
