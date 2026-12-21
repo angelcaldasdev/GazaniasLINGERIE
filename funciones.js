@@ -484,24 +484,35 @@ if (!menosMovimiento && "IntersectionObserver" in window) {
   });
 }
 
-// Aliados de envío (pie de página). Guarda sus logos en img/logo-olva.png y img/logo-shalom.png.
-// Mientras no existan, se muestra una insignia con el nombre.
+// Aliados de envío (pie de página).
+// Guarda sus logos oficiales en la carpeta img/ con el nombre: logo-olva y logo-shalom
+// (sirve .png, .svg, .webp o .jpg). Si no existen, se muestra una insignia con el nombre.
+const extensionesLogo = ["png", "svg", "webp", "jpg"];
 const aliadosEnvio = [
-  { nombre: "Olva Courier", logo: "img/logo-olva.png" },
-  { nombre: "Shalom", logo: "img/logo-shalom.png" }
+  { nombre: "Olva Courier", archivo: "img/logo-olva" },
+  { nombre: "Shalom", archivo: "img/logo-shalom" }
 ];
 const iconoCamion = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>';
 const contenedorAliados = document.getElementById("logosAliados");
+
 aliadosEnvio.forEach((aliado) => {
   const insignia = document.createElement("span");
   insignia.className = "aliado";
   const logo = document.createElement("img");
-  logo.src = aliado.logo;
   logo.alt = aliado.nombre;
+
+  // Prueba cada extensión; si ninguna existe, muestra el nombre con un camioncito
+  let intento = 0;
   logo.addEventListener("error", () => {
-    insignia.innerHTML = iconoCamion + "<span></span>";
-    insignia.querySelector("span").textContent = aliado.nombre;
+    intento++;
+    if (intento < extensionesLogo.length) {
+      logo.src = `${aliado.archivo}.${extensionesLogo[intento]}`;
+    } else {
+      insignia.innerHTML = iconoCamion + "<span></span>";
+      insignia.querySelector("span").textContent = aliado.nombre;
+    }
   });
+  logo.src = `${aliado.archivo}.${extensionesLogo[0]}`;
   insignia.appendChild(logo);
   contenedorAliados.appendChild(insignia);
 });
